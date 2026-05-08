@@ -1,0 +1,49 @@
+﻿@using CrudTaskretry.Models
+@model IEnumerable<Review>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Customer Name</th>
+            <th scope="col">Comment</th>
+            <th scope="col">Image</th>
+            <th scope="col">Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            int count = 1;
+        }
+        @foreach (Review review in Model)
+        {
+            <tr>
+                <th scope="row">@count</th>
+                <td>@review.CustomerName</td>
+                <td>@review.Comment</td> 
+                <td>
+                    @if (review.Slider != null)
+                    {
+                        @review.Slider.Title
+                    }
+                    else
+                    {
+                        <span class="text-danger">No Slider</span>
+                    }
+                </td>
+                <td>@review.ImageUrl</td>
+                <td>
+                    @if (review.IsDeleted)
+                    {
+                        <span class="text-danger">Deleted</span>
+                    }
+                    else
+                    {
+                        <span class="text-success">Active</span>
+                    }
+                </td>
+            </tr>
+            count++;
+        }
+    </tbody>
+</table>
